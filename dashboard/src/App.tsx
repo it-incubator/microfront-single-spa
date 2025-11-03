@@ -1,14 +1,29 @@
-import { useState } from 'react'
+import {useEffect, useState} from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 
-function App() {
+function App(props: any) {
   const [count, setCount] = useState(0)
+
+    useEffect(() => {
+        setInterval(() => {
+            props.action(prev => prev + 1)
+        }, 1000)
+    }, []);
+
+    useEffect(() => {
+        props.setMenuItems([{title: 'show dashboard statisitc'}, {title: 'users'}])
+    }, []);
 
   return (
     <>
       <div>
+          <h2>
+              value from host: {props.value}
+          </h2>
+
+          {JSON.stringify(props, null, 2)}
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
         </a>
